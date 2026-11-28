@@ -18,7 +18,6 @@
       <outline type="rss" text="Simon Willison" title="Simon Willison" xmlUrl="https://simonwillison.net/atom/everything/" htmlUrl="https://simonwillison.net/"/>
       <outline type="rss" text="Zenn schroneko" title="Zenn schroneko" xmlUrl="https://zenn.dev/schroneko/feed" htmlUrl="https://zenn.dev/schroneko"/>
       <outline type="rss" text="Interconnects" title="Interconnects" xmlUrl="https://www.interconnects.ai/feed" htmlUrl="https://www.interconnects.ai/"/>
-      <outline type="rss" text="Latent Space" title="Latent Space" xmlUrl="https://www.latent.space/feed" htmlUrl="https://www.latent.space/"/>
       <outline type="rss" text="Lilian Weng" title="Lilian Weng" xmlUrl="https://lilianweng.github.io/index.xml" htmlUrl="https://lilianweng.github.io/"/>
       <outline type="rss" text="LayerX Tech Blog" title="LayerX Tech Blog" xmlUrl="https://tech.layerx.co.jp/feed" htmlUrl="https://tech.layerx.co.jp/"/>
     </outline>

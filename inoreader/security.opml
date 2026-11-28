@@ -3,7 +3,6 @@
   <head><title>Security</title></head>
   <body>
     <outline text="Official" title="Official">
-      <outline type="rss" text="JPCERT/CC 注意喚起" title="JPCERT/CC 注意喚起" xmlUrl="https://www.jpcert.or.jp/rss/jpcert.rdf" htmlUrl="https://www.jpcert.or.jp/"/>
       <outline type="rss" text="IPA 重要なセキュリティ情報" title="IPA 重要なセキュリティ情報" xmlUrl="https://www.ipa.go.jp/security/alert-rss.rdf" htmlUrl="https://www.ipa.go.jp/security/"/>
       <outline type="rss" text="JPCERT/CC Eyes" title="JPCERT/CC Eyes" xmlUrl="https://blogs.jpcert.or.jp/ja/atom.xml" htmlUrl="https://blogs.jpcert.or.jp/ja/"/>
       <outline type="rss" text="Google Project Zero" title="Google Project Zero" xmlUrl="https://googleprojectzero.blogspot.com/feeds/posts/default" htmlUrl="https://googleprojectzero.blogspot.com/"/>
