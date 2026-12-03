@@ -91,11 +91,10 @@
   ],
   "window.commandCenter": true,
   "workbench.settings.applyToAllProfiles": [
-      
+
   ],
   "claudeCode.preferredLocation": "panel",
   "meoEnhanced.editing.preferences": {
-
     "input": {
       "selectionToolbar": true,
       "wrapSelection": true,
@@ -108,7 +107,10 @@
       "pasteHtml": true,
       "documentSuggestions": true,
       "slash": true,
-      "emoji": false
+      "slashPreferAbove": false,
+      "emoji": false,
+      "math": true,
+      "html": true
     },
     "shortcuts": {}
   },
