@@ -19,3 +19,12 @@ name = "catppuccin"
 [ui]
 sidebar_width = 32
 confirm_close = true
+# Frame lone panes too, so the pane label (set to the pane ID by .zshrc) is
+# always visible, not only when a tab is split.
+pane_borders = "always"
+# Show the focused pane ID (e.g. w7C:p1) at the right edge of the tab bar.
+# Command entries receive HERDR_ACTIVE_PANE_ID; refreshed every second.
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "command", command = "echo \"$HERDR_ACTIVE_PANE_ID\"", interval_seconds = 1, timeout_seconds = 1 },
+]
