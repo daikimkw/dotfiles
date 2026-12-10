@@ -9,9 +9,44 @@ new_cwd = "follow"
 [keys]
 # Keep the tmux-style prefix to preserve muscle memory
 prefix = "ctrl+b"
-new_tab = "prefix+c"
-next_tab = "prefix+n"
-previous_tab = "prefix+p"
+# Every prefix binding also gets a direct ctrl+alt chord (prefix+x -> ctrl+alt+x).
+# ctrl+alt is free in Ghostty and macOS and is the family herdr recommends for
+# direct shortcuts; the prefix stays as a fallback for other terminals / SSH.
+# Panes
+focus_pane_left = ["prefix+h", "ctrl+alt+h"]
+focus_pane_down = ["prefix+j", "ctrl+alt+j"]
+focus_pane_up = ["prefix+k", "ctrl+alt+k"]
+focus_pane_right = ["prefix+l", "ctrl+alt+l"]
+swap_pane_left = "prefix+shift+h"
+swap_pane_down = "prefix+shift+j"
+swap_pane_up = "prefix+shift+k"
+swap_pane_right = "prefix+shift+l"
+split_vertical = ["prefix+v", "ctrl+alt+v"]
+split_horizontal = ["prefix+minus", "ctrl+alt+minus"]
+close_pane = ["prefix+x", "ctrl+alt+x"]
+zoom = ["prefix+z", "ctrl+alt+z"]
+resize_mode = ["prefix+r", "ctrl+alt+r"]
+copy_mode = ["prefix+[", "ctrl+alt+["]
+rename_pane = ["prefix+shift+p", "ctrl+alt+shift+p"]
+edit_scrollback = ["prefix+e", "ctrl+alt+e"]
+# Tabs
+new_tab = ["prefix+c", "ctrl+alt+c"]
+next_tab = ["prefix+n", "ctrl+alt+n"]
+previous_tab = ["prefix+p", "ctrl+alt+p"]
+switch_tab = ["prefix+1..9", "ctrl+alt+1..9"]
+rename_tab = ["prefix+shift+t", "ctrl+alt+shift+t"]
+close_tab = ["prefix+shift+x", "ctrl+alt+shift+x"]
+# Workspaces and UI
+goto = ["prefix+g", "ctrl+alt+g"]
+workspace_picker = ["prefix+w", "ctrl+alt+w"]
+new_workspace = ["prefix+shift+n", "ctrl+alt+shift+n"]
+rename_workspace = ["prefix+shift+w", "ctrl+alt+shift+w"]
+close_workspace = ["prefix+shift+d", "ctrl+alt+shift+d"]
+toggle_sidebar = ["prefix+b", "ctrl+alt+b"]
+open_notification_target = ["prefix+o", "ctrl+alt+o"]
+help = ["prefix+?", "ctrl+alt+?"]
+settings = ["prefix+s", "ctrl+alt+s"]
+detach = ["prefix+q", "ctrl+alt+q"]
 
 [theme]
 name = "catppuccin"
@@ -24,7 +59,40 @@ confirm_close = true
 pane_borders = "always"
 # Show the focused pane ID (e.g. w7C:p1) at the right edge of the tab bar.
 # Command entries receive HERDR_ACTIVE_PANE_ID; refreshed every second.
+# The move-pane mark (see below) shows here as "◆ move <pane>" while set.
 tab_bar_right = [
   { type = "zoom" },
+  { type = "command", command = "\"$HOME/.config/herdr/move-pane.sh\" status", interval_seconds = 1, timeout_seconds = 1 },
   { type = "command", command = "echo \"$HERDR_ACTIVE_PANE_ID\"", interval_seconds = 1, timeout_seconds = 1 },
 ]
+
+# Move a pane next to a pane in another tab/workspace (see move-pane.sh):
+# ctrl+alt+m on the source pane marks it ("◆" on its label and in the tab bar),
+# focus the destination pane, then ctrl+alt+shift+h/j/k/l puts the marked pane
+# left/down/up/right of it. Without a mark, ctrl+alt+shift+h/j/k/l is the usual
+# neighbor swap (prefix+shift+h/j/k/l stays the native swap). Same-tab swap of
+# any two panes: focus one, right-click the other -> "Swap with focused pane".
+[[keys.command]]
+key = ["prefix+m", "ctrl+alt+m"]
+type = "shell"
+command = "\"$HOME/.config/herdr/move-pane.sh\" mark"
+
+[[keys.command]]
+key = "ctrl+alt+shift+h"
+type = "shell"
+command = "\"$HOME/.config/herdr/move-pane.sh\" place left"
+
+[[keys.command]]
+key = "ctrl+alt+shift+j"
+type = "shell"
+command = "\"$HOME/.config/herdr/move-pane.sh\" place down"
+
+[[keys.command]]
+key = "ctrl+alt+shift+k"
+type = "shell"
+command = "\"$HOME/.config/herdr/move-pane.sh\" place up"
+
+[[keys.command]]
+key = "ctrl+alt+shift+l"
+type = "shell"
+command = "\"$HOME/.config/herdr/move-pane.sh\" place right"
