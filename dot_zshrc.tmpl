@@ -118,6 +118,8 @@ brewup() {
     brew upgrade --greedy &&
     { (( ! $+commands[mas] )) || mas upgrade; } &&
     { (( ! $+commands[code] )) || code --update-extensions; } &&
+    { (( ! $+commands[mise] )) || mise upgrade --yes; } &&
+    { (( ! $+commands[rustup] )) || rustup update stable; } &&
     brew cleanup
 }
 

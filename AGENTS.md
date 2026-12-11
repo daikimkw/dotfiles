@@ -68,9 +68,13 @@ brew bundle --global          # install anything in ~/.Brewfile that is missing
 brew upgrade --greedy         # upgrade all installed formulae + casks, incl. self-updating ones (Edge, Office, Slack...)
 mas upgrade                   # upgrade Mac App Store apps
 code --update-extensions      # upgrade VSCode extensions (also done on every apply)
+mise upgrade --yes            # newest patch within each line in ~/.config/mise/config.toml
+rustup update stable          # rust = "stable" is not upgraded by mise
 brew cleanup                  # remove old versions
 ```
 
+- Language runtimes are managed by mise (`dot_config/mise/config.toml`) with fuzzy versions, never exact pins: `lts` for Node.js, the major for tools, the minor for languages without an LTS (Python, Ruby), and `corretto-17` for Java (projects build Android/Gradle against the global JDK 17). Bump a line by hand when moving to a new minor/major.
+- macOS's own `/usr/bin` tools (curl, git, clang, bash, make, rsync, python3) are left as-is rather than duplicated with Homebrew; they update only with macOS/Xcode.
 - `brew bundle` has no `--greedy` flag and skips self-updating casks; use `brew upgrade --greedy` for those.
 - `brew upgrade` covers everything installed (even entries missing from the Brewfile); `brew bundle` only touches Brewfile entries.
 - Some cask upgrades (1password, microsoft-office, ...) prompt for sudo.

@@ -1,12 +1,14 @@
+# Versions are fuzzy prefixes: `mise upgrade` (run by `brewup`) installs the
+# newest patch within each line without editing this file.
 [tools]
-node = "26.14.0"
-pnpm = "12.25.1"
+node = "lts"                  # latest Node.js LTS line (moves to the next LTS automatically)
+pnpm = "12"
 "npm:cf" = "1.0.0-rc.7"
-ruby = "4.0.10"
-gradle = "9.9.3"
-java = "corretto-17.0.21.1.2"
-python = "3.15.2"
-rust = "1.100.1"
+ruby = "4.0"                  # no LTS: pin the minor, follow patches
+gradle = "9"
+java = "corretto-17"          # Android/Gradle builds rely on the global JDK 17
+python = "3.15"               # no LTS: pin the minor, follow patches
+rust = "stable"               # updated by `rustup update` in `brewup`
 
 [settings]
 idiomatic_version_file_enable_tools = ["node", "rust"]
