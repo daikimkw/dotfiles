@@ -114,10 +114,7 @@
     "shortcuts": {}
   },
   "workbench.editorAssociations": {
-    "*.md": "markdownEditorOptimized.editor",
-    "*.markdown": "markdownEditorOptimized.editor",
-    "*.mdx": "markdownEditorOptimized.editor",
-    "*.mdc": "markdownEditorOptimized.editor",
+    "*.copilotmd": "vscode.markdown.preview.editor",
     "git:/**/*.md": "default",
     "git:/**/*.markdown": "default",
     "git:/**/*.mdx": "default",
@@ -134,6 +131,10 @@
     "chat-editing-text-model:**/*.markdown": "default",
     "chat-editing-text-model:**/*.mdx": "default",
     "chat-editing-text-model:**/*.mdc": "default",
+    "*.md": "markdownEditorOptimized.editor",
+    "*.markdown": "markdownEditorOptimized.editor",
+    "*.mdx": "markdownEditorOptimized.editor",
+    "*.mdc": "markdownEditorOptimized.editor",
     "chat-editing-snapshot-text-model:/**/*.md": "default",
     "chat-editing-snapshot-text-model:/**/*.markdown": "default",
     "chat-editing-snapshot-text-model:/**/*.mdx": "default",
