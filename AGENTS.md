@@ -60,13 +60,15 @@ chezmoi runs these automatically during `apply`, ordered and gated by filename:
 
 `dot_Brewfile.tmpl` → `~/.Brewfile` is the single source of truth for Homebrew formulae, casks, Mac App Store apps (`mas "...", id: ...` lines, via the `mas` CLI), and VSCode extensions (`vscode "..."` lines). To add a tool, edit this file; `chezmoi apply` will detect the hash change and run `brew bundle` (install-only).
 
-To upgrade everything manually (apply never upgrades):
+To upgrade everything manually (apply never upgrades), run `brewup` (a zsh function in `dot_zshrc.tmpl`), which chains:
 
 ```sh
+brew update                   # refresh Homebrew and formula definitions
 brew bundle --global          # install anything in ~/.Brewfile that is missing
 brew upgrade --greedy         # upgrade all installed formulae + casks, incl. self-updating ones (Edge, Office, Slack...)
 mas upgrade                   # upgrade Mac App Store apps
 code --update-extensions      # upgrade VSCode extensions (also done on every apply)
+brew cleanup                  # remove old versions
 ```
 
 - `brew bundle` has no `--greedy` flag and skips self-updating casks; use `brew upgrade --greedy` for those.
