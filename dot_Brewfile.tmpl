@@ -13,8 +13,8 @@ brew "zsh-syntax-highlighting"
 {{ if and (eq .chezmoi.os "darwin") (eq .chezmoi.hostname "daikimkw-pc-1") -}}
 brew "asc"
 brew "awscli"
-brew "azure-cli"
 brew "libyaml"
+brew "mas"
 brew "openssl@3"
 brew "poppler"
 brew "postgresql@18"
@@ -43,22 +43,37 @@ tap "pimu-inc/pimu-note", "https://github.com/pimu-inc/pimu-note"
 cask "1password"
 cask "android-platform-tools"
 cask "android-studio"
+cask "azure-cli"
 cask "claude"
 cask "cloudflare-warp"
+cask "discord"
 cask "figma"
 cask "font-biz-udgothic"
 cask "font-jetbrains-mono-nerd-font"
 cask "ghostty"
+cask "google-chrome"
 cask "mattermost"
 cask "microsoft-edge"
 cask "microsoft-office"
+cask "microsoft-teams"
 cask "nani"
 cask "obsidian"
 cask "orbstack"
 cask "pimu-inc/pimu-note/pimu-note"
+cask "raycast"
 cask "visual-studio-code"
 cask "slack"
 cask "zoom"
+
+# Mac App Store apps (installed via mas; upgrade with `mas upgrade`)
+mas "Apple Configurator", id: 1037126344
+mas "Developer", id: 640199958
+mas "Keynote", id: 409183694
+mas "Kindle", id: 302584613
+mas "LINE", id: 539883307
+mas "Numbers", id: 409203825
+mas "Pages", id: 409201541
+mas "Xcode", id: 497799835
 {{ end -}}
 
 {{ if eq .chezmoi.os "darwin" -}}

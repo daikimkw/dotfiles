@@ -58,7 +58,6 @@
   },
   "vim.surround": true,
   "diffEditor.ignoreTrimWhitespace": true,
-  "workbench.editor.enablePreview": false,
   "git.ignoreRebaseWarning": true,
   "git.enableSmartCommit": true,
   "cSpell.userWords": [
@@ -188,5 +187,6 @@
       "liveLineHeight": 1.5,
       "sourceLineHeight": 1.5
     }
-  }
+  },
+  "workbench.editor.enablePreview": false
 }

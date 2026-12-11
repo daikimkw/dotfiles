@@ -58,20 +58,24 @@ chezmoi runs these automatically during `apply`, ordered and gated by filename:
 
 ## Package management
 
-`dot_Brewfile.tmpl` → `~/.Brewfile` is the single source of truth for Homebrew formulae, casks, and VSCode extensions (`vscode "..."` lines). To add a tool, edit this file; `chezmoi apply` will detect the hash change and run `brew bundle` (install-only).
+`dot_Brewfile.tmpl` → `~/.Brewfile` is the single source of truth for Homebrew formulae, casks, Mac App Store apps (`mas "...", id: ...` lines, via the `mas` CLI), and VSCode extensions (`vscode "..."` lines). To add a tool, edit this file; `chezmoi apply` will detect the hash change and run `brew bundle` (install-only).
 
 To upgrade everything manually (apply never upgrades):
 
 ```sh
 brew bundle --global          # install anything in ~/.Brewfile that is missing
 brew upgrade --greedy         # upgrade all installed formulae + casks, incl. self-updating ones (Edge, Office, Slack...)
+mas upgrade                   # upgrade Mac App Store apps
 code --update-extensions      # upgrade VSCode extensions (also done on every apply)
 ```
 
 - `brew bundle` has no `--greedy` flag and skips self-updating casks; use `brew upgrade --greedy` for those.
 - `brew upgrade` covers everything installed (even entries missing from the Brewfile); `brew bundle` only touches Brewfile entries.
 - Some cask upgrades (1password, microsoft-office, ...) prompt for sudo.
-- Keep the Brewfile in sync: after a manual `brew install`, add the entry here. Check drift with `brew leaves --installed-on-request` / `brew list --cask` / `code --list-extensions` against the rendered Brewfile.
+- Keep the Brewfile in sync: after a manual `brew install`, add the entry here. Check drift with `brew leaves --installed-on-request` / `brew list --cask` / `mas list` / `code --list-extensions` against the rendered Brewfile.
+- Prefer a cask or `mas` entry over a manual download so every app is covered by the upgrade commands above. To bring an app that was installed manually under brew without reinstalling it, add its cask here and run `brew install --cask --adopt <token>`.
+- Uninstalling an app that is still listed here (including `mas` entries) makes the next `brew bundle` reinstall it; remove the line first.
+- Apps with no cask or App Store listing (e.g. Octoparse) stay manual and rely on their own updaters.
 
 ## VSCode config duplication
 
